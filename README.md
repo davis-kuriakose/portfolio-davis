@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Davis Kuriakose — Portfolio
+
+Personal portfolio site built with **Next.js 16**, **Tailwind CSS v4**, and **TypeScript**. Dark navy theme. Deployed on Vercel.
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16.2.4 (App Router) |
+| Styling | Tailwind CSS v4 |
+| Language | TypeScript |
+| Deployment | Vercel |
+| Forms | Formspree |
+| Logos | Clearbit Logo API |
+
+## Project Structure
+
+```
+portfolio-davis/
+├── app/
+│   ├── layout.tsx        # Root layout, metadata, fonts
+│   ├── page.tsx          # Home page — assembles all sections
+│   └── globals.css       # Global styles, Tailwind directives
+├── components/
+│   ├── Navbar.tsx        # Sticky nav with smooth scroll links
+│   ├── Hero.tsx          # Landing section
+│   ├── About.tsx         # Bio, info cards, university logo
+│   ├── Skills.tsx        # Tech skill tags grouped by category
+│   ├── Experience.tsx    # Work history timeline with company logos
+│   ├── Certifications.tsx# AWS, HackerRank, Neotys credentials
+│   ├── Recommendations.tsx# LinkedIn-style recommendation cards
+│   ├── Contact.tsx       # Formspree-powered contact form
+│   ├── Footer.tsx        # Links and copyright
+│   └── LogoImage.tsx     # Client component — logo with text fallback
+├── public/               # Static assets
+├── next.config.ts        # Image remotePatterns (Clearbit)
+└── tailwind.config.ts
+```
+
+## Prerequisites
+
+- **Node.js** v17+ (project uses `node_modules/next` v16)
+- **npm** v8+
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server with hot reload |
+| `npm run build` | Production build |
+| `npm run start` | Start production server (after build) |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Personalisation Checklist
 
-To learn more about Next.js, take a look at the following resources:
+Before deploying, update these placeholders:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [ ] **LinkedIn URL** — search for `linkedin.com/in/davis-kuriakose` in `components/` and replace with real URL
+- [ ] **GitHub URL** — search for `github.com/davis-kuriakose` and replace with real URL
+- [ ] **Formspree Form ID** — in `Contact.tsx`, replace `YOUR_FORM_ID` with your [Formspree](https://formspree.io) form ID
+- [ ] **Certification verify links** — update `verifyUrl` fields in `Certifications.tsx` with real credential URLs
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying to Vercel
 
-## Deploy on Vercel
+1. Push this repo to GitHub
+2. Go to [vercel.com/new](https://vercel.com/new) → Import the GitHub repo
+3. Vercel auto-detects Next.js — no extra config needed
+4. Click **Deploy**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Every push to `main` triggers a redeploy automatically.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+
+- Company logos are fetched from [Clearbit Logo API](https://clearbit.com/logo) at runtime. If a logo fails to load, a coloured initials badge is shown as fallback.
+- The `LogoImage` component (`components/LogoImage.tsx`) is a client component; all other components are server-rendered by default.
+- The `.tmp` file in `components/` is a build artefact and can be deleted safely.

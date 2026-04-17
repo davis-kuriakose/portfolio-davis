@@ -1,3 +1,5 @@
+import LogoImage from "./LogoImage";
+
 export default function About() {
   return (
     <section id="about" className="py-24 px-6">
@@ -19,7 +21,6 @@ export default function About() {
             <div className="grid grid-cols-2 gap-3 w-full max-w-xs">
               {[
                 { icon: "🇩🇪", label: "Location", value: "Berlin, Germany" },
-                { icon: "🎓", label: "Education", value: "B.Tech IT, Univ. of Kerala" },
                 { icon: "🌍", label: "Languages", value: "EN, ML, HI, DE" },
                 { icon: "💼", label: "Status", value: "Open to Offers" },
               ].map((item) => (
@@ -32,6 +33,20 @@ export default function About() {
                   <div className="text-xs text-slate-300 font-medium mt-0.5">{item.value}</div>
                 </div>
               ))}
+              {/* Education card with university logo */}
+              <div className="bg-[#0d1b2e] border border-[#1e3a5f]/60 rounded-xl p-3 card-hover">
+                <div className="mb-1">
+                  <LogoImage
+                    src="https://logo.clearbit.com/keralauniversity.ac.in"
+                    alt="University of Kerala"
+                    fallback="KU"
+                    fallbackColor="bg-indigo-700"
+                    size={28}
+                  />
+                </div>
+                <div className="text-[10px] text-slate-500 uppercase tracking-wider">Education</div>
+                <div className="text-xs text-slate-300 font-medium mt-0.5">B.Tech IT, Univ. of Kerala</div>
+              </div>
             </div>
           </div>
 

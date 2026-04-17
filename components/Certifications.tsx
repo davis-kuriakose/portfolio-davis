@@ -1,33 +1,63 @@
 const certifications = [
   {
-    title: "AWS Certified Solutions Architect",
+    title: "AWS Training & Certification",
+    subtitle: "Certificate of Completion",
     issuer: "Amazon Web Services",
-    date: "Add your date",
-    credentialId: "Add credential ID",
+    date: "November 2020",
+    credentialId: null,
+    verifyUrl: "https://www.linkedin.com/in/davis-kuriakose",
     icon: "☁️",
     color: "from-orange-800/30 to-orange-900/10",
     border: "border-orange-700/30",
     badge: "bg-orange-500/20 text-orange-300",
   },
   {
-    title: "Certified Kubernetes Administrator (CKA)",
-    issuer: "Cloud Native Computing Foundation",
-    date: "Add your date",
-    credentialId: "Add credential ID",
-    icon: "⚓",
-    color: "from-blue-800/30 to-blue-900/10",
-    border: "border-blue-700/30",
-    badge: "bg-blue-500/20 text-blue-300",
+    title: "AWS GameDay",
+    subtitle: "Certificate of Achievement",
+    issuer: "Amazon Web Services",
+    date: "October 2020",
+    credentialId: null,
+    verifyUrl: "https://www.linkedin.com/in/davis-kuriakose",
+    icon: "🎮",
+    color: "from-yellow-800/30 to-yellow-900/10",
+    border: "border-yellow-700/30",
+    badge: "bg-yellow-500/20 text-yellow-300",
   },
   {
-    title: "Spring Professional Certification",
-    issuer: "VMware / Broadcom",
-    date: "Add your date",
-    credentialId: "Add credential ID",
-    icon: "🌱",
+    title: "Neotys Certified Expert for NeoLoad",
+    subtitle: "Performance Testing Certification",
+    issuer: "Neotys",
+    date: "April 2018",
+    credentialId: null,
+    verifyUrl: "https://www.linkedin.com/in/davis-kuriakose",
+    icon: "⚡",
+    color: "from-purple-800/30 to-purple-900/10",
+    border: "border-purple-700/30",
+    badge: "bg-purple-500/20 text-purple-300",
+  },
+  {
+    title: "Java (Basic)",
+    subtitle: "Skill Certification",
+    issuer: "HackerRank",
+    date: null,
+    credentialId: "6fe14f42d53d",
+    verifyUrl: "https://www.hackerrank.com/certificates/6fe14f42d53d",
+    icon: "☕",
     color: "from-green-800/30 to-green-900/10",
     border: "border-green-700/30",
     badge: "bg-green-500/20 text-green-300",
+  },
+  {
+    title: "SQL (Basic)",
+    subtitle: "Skill Certification",
+    issuer: "HackerRank",
+    date: null,
+    credentialId: "66d34ab57b75",
+    verifyUrl: "https://www.hackerrank.com/certificates/66d34ab57b75",
+    icon: "🗄️",
+    color: "from-blue-800/30 to-blue-900/10",
+    border: "border-blue-700/30",
+    badge: "bg-blue-500/20 text-blue-300",
   },
 ];
 
@@ -40,8 +70,8 @@ export default function Certifications() {
             Certifications
           </h2>
           <p className="mt-8 text-slate-400 max-w-xl">
-            Professional credentials validating expertise in cloud, container orchestration,
-            and enterprise Java development.
+            Professional credentials in cloud infrastructure, performance
+            testing, and core programming — verified via issuer platforms.
           </p>
         </div>
 
@@ -57,31 +87,37 @@ export default function Certifications() {
                   Certified
                 </span>
               </div>
-              <div>
+
+              <div className="flex-1">
                 <h3 className="text-base font-semibold text-white leading-snug">{cert.title}</h3>
-                <p className="text-sm text-slate-400 mt-1">{cert.issuer}</p>
+                <p className="text-xs text-slate-500 mt-0.5">{cert.subtitle}</p>
+                <p className="text-sm text-slate-400 mt-2">{cert.issuer}</p>
               </div>
-              <div className="mt-auto pt-3 border-t border-white/5 flex justify-between items-center text-xs text-slate-500">
-                <span>{cert.date}</span>
-                <span className="truncate ml-2">ID: {cert.credentialId}</span>
+
+              <div className="pt-3 border-t border-white/5">
+                <div className="flex justify-between items-center text-xs text-slate-500 mb-3">
+                  {cert.date && <span>Issued: {cert.date}</span>}
+                  {cert.credentialId && (
+                    <span className="font-mono truncate ml-auto">
+                      ID: {cert.credentialId}
+                    </span>
+                  )}
+                </div>
+                <a
+                  href={cert.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 transition-colors"
+                >
+                  <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                  Verify credential
+                </a>
               </div>
             </div>
           ))}
-
-          {/* Add cert card */}
-          <div className="rounded-2xl border border-dashed border-[#1e3a5f] p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[180px] opacity-50">
-            <div className="w-10 h-10 rounded-full border border-[#1e3a5f] flex items-center justify-center text-slate-500">
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
-              </svg>
-            </div>
-            <p className="text-xs text-slate-500">Add your certifications here</p>
-          </div>
         </div>
-
-        <p className="mt-8 text-xs text-slate-600 text-center">
-          * Update certification details in <code className="text-slate-500">components/Certifications.tsx</code>
-        </p>
       </div>
     </section>
   );

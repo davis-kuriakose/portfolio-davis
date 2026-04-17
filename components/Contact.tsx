@@ -16,7 +16,7 @@ export default function Contact() {
 
     try {
       // Replace YOUR_FORM_ID with your Formspree form ID (https://formspree.io)
-      const res = await fetch("https://formspree.io/f/YOUR_FORM_ID", {
+      const res = await fetch("https://formspree.io/f/mdayerbj", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(form),
@@ -136,6 +136,7 @@ export default function Contact() {
             ) : (
               <form
                 onSubmit={handleSubmit}
+                suppressHydrationWarning
                 className="bg-[#0d1b2e] border border-[#1e3a5f]/60 rounded-2xl p-6 md:p-8 space-y-5"
               >
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -151,9 +152,10 @@ export default function Contact() {
                       onChange={handleChange}
                       placeholder="Your name"
                       className={inputClass}
+                      suppressHydrationWarning
                     />
                   </div>
-                  <div>
+                  <div suppressHydrationWarning>
                     <label className="text-xs text-slate-500 uppercase tracking-wider mb-1.5 block">
                       Email *
                     </label>
@@ -165,6 +167,7 @@ export default function Contact() {
                       onChange={handleChange}
                       placeholder="your@email.com"
                       className={inputClass}
+                      suppressHydrationWarning
                     />
                   </div>
                 </div>
@@ -181,6 +184,7 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="What is this about?"
                     className={inputClass}
+                    suppressHydrationWarning
                   />
                 </div>
 
@@ -196,6 +200,7 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="Your message..."
                     className={`${inputClass} resize-none`}
+                    suppressHydrationWarning
                   />
                 </div>
 
@@ -223,7 +228,6 @@ export default function Contact() {
                   >
                     Formspree
                   </a>
-                  . Replace <code>YOUR_FORM_ID</code> in Contact.tsx after signing up.
                 </p>
               </form>
             )}

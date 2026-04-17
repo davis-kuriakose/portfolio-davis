@@ -1,3 +1,5 @@
+import LogoImage from "./LogoImage";
+
 const experiences = [
   {
     company: "Caresyntax GmbH",
@@ -6,6 +8,7 @@ const experiences = [
     period: "Jan 2022 – Present",
     current: true,
     logo: "CS",
+    logoUrl: "https://logo.clearbit.com/caresyntax.com",
     color: "bg-blue-700",
     bullets: [
       "Architected 5 mission-critical microservices using Java 21 and Spring Boot 3 with Domain-Driven Design (DDD) to modernise OR orchestration for global healthcare markets.",
@@ -22,6 +25,7 @@ const experiences = [
     period: "Jun 2019 – Dec 2021",
     current: false,
     logo: "ND",
+    logoUrl: "https://logo.clearbit.com/nissan.com",
     color: "bg-red-700",
     bullets: [
       "Engineered a high-throughput brand platform for 200+ markets handling 100k+ peak concurrent users via Spring Boot, AWS Auto-scaling, and Load Balancers.",
@@ -38,6 +42,7 @@ const experiences = [
     period: "Apr 2016 – Jun 2019",
     current: false,
     logo: "UG",
+    logoUrl: "https://logo.clearbit.com/ust.com",
     color: "bg-green-700",
     bullets: [
       "Led a 6-month high-impact onsite mission in Shanghai, China as primary technical liaison for Carrefour's retail platform.",
@@ -54,6 +59,7 @@ const experiences = [
     period: "Sep 2012 – Apr 2016",
     current: false,
     logo: "IB",
+    logoUrl: "https://logo.clearbit.com/ibsplc.com",
     color: "bg-violet-700",
     bullets: [
       "Architected scalable backend for iLogistics SaaS, serving global energy leaders (Shell, BP, Chevron) managing logistics for 5,000+ active users.",
@@ -69,6 +75,7 @@ const experiences = [
     period: "Mar 2010 – Sep 2012",
     current: false,
     logo: "FI",
+    logoUrl: "https://logo.clearbit.com/focuz.in",
     color: "bg-teal-700",
     bullets: [
       "Digitalised high-security CRM for the Bureau of Indian Standards using Java and PostgreSQL to digitise citizen services for nationwide regulatory compliance.",
@@ -100,11 +107,12 @@ export default function Experience() {
               <div key={exp.company} className="relative flex gap-6 md:gap-10">
                 {/* Logo bubble */}
                 <div className="relative z-10 flex-shrink-0 hidden md:flex">
-                  <div
-                    className={`w-12 h-12 rounded-xl ${exp.color} flex items-center justify-center text-white text-xs font-bold shadow-lg border border-white/10`}
-                  >
-                    {exp.logo}
-                  </div>
+                  <LogoImage
+                    src={exp.logoUrl}
+                    alt={exp.company}
+                    fallback={exp.logo}
+                    fallbackColor={exp.color}
+                  />
                 </div>
 
                 {/* Card */}
